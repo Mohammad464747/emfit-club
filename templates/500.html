@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="error-page"><div class="container py-5 text-center"><p class="display-1 fw-bold">500</p><h1>{% trans "Something went wrong" %}</h1><p>{% trans "The team has been notified. Please try again shortly." %}</p><a class="btn btn-primary" href="{% url 'home' %}">{% trans "Back home" %}</a></div></section>
+{% endblock %}

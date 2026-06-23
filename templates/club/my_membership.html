@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n localize %}
+{% block content %}
+<section class="container py-5">
+  <h1>{% trans 'My Membership' %}</h1>
+  {% if membership %}
+    <div class="membership-card">
+      <div>
+        <span class="badge text-bg-light">{{ membership.get_status_display }}</span>
+        <h2>{{ site_settings.club_name }}</h2>
+        <p class="h4">{{ membership.membership_plan|localize_field:"name" }}</p>
+        <p class="member-ref">{{ membership.reference_code }}</p>
+        <div class="row g-3 mt-3">
+          <div class="col-6"><span>{% trans 'Start' %}</span><strong>{{ membership.start_date }}</strong></div>
+          <div class="col-6"><span>{% trans 'End' %}</span><strong>{{ membership.end_date }}</strong></div>
+          <div class="col-6"><span>{% trans 'Days left' %}</span><strong>{{ membership.days_remaining }}</strong></div>
+          <div class="col-6"><span>{% trans 'Member' %}</span><strong>{{ request.user.get_full_name|default:request.user.username }}</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      <a class="btn btn-outline-primary" href="{% url 'my_bookings' %}">{% trans 'My Bookings' %}</a>
+      <a class="btn btn-outline-primary" href="{% url 'my_payments' %}">{% trans 'My Payments' %}</a>
+      <a class="btn btn-outline-primary" href="{% url 'my_profile' %}">{% trans 'My Profile' %}</a>
+    </div>
+  {% else %}
+    <p>{% trans 'You do not have an active membership yet.' %}</p>
+    <a class="btn btn-primary" href="{% url 'membership_request' %}">{% trans 'Request membership' %}</a>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% load i18n localize %}
+{% block content %}
+<section class="page-hero"><div class="container py-5"><h1>{% trans "Class Schedule" %}</h1></div></section>
+<section class="container py-5"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>{% trans "Class" %}</th><th>{% trans "Trainer" %}</th><th>{% trans "Time" %}</th><th>{% trans "Capacity" %}</th></tr></thead><tbody>{% for item in classes %}<tr><td>{{ item|localize_field:"title" }}</td><td>{{ item.trainer.staff.display_name }}</td><td>{{ item.starts_at|date:"d M Y H:i" }}</td><td>{{ item.capacity }}</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

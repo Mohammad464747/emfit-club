@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n localize %}
+{% block content %}
+<section class="page-hero"><div class="container py-5"><h1>{{ object|localize_field:"title" }}</h1><p class="lead">{{ object|localize_field:"description" }}</p></div></section>
+<section class="container py-5">
+  <div class="row g-4 align-items-start">
+    <div class="col-lg-8">
+      <h2>{% trans "What to expect" %}</h2>
+      <p>{% trans "A guided, clean and comfortable service with clear timing, professional staff and simple booking." %}</p>
+      <div class="row g-3">
+        <div class="col-md-4"><div class="stat"><span>{% trans "Duration" %}</span><strong>{{ object.duration_minutes }}</strong></div></div>
+        <div class="col-md-4"><div class="stat"><span>{% trans "Price" %}</span><strong>{% if object.price_tl == 0 %}{% trans "Included" %}{% else %}{{ object.price_tl }} TL{% endif %}</strong></div></div>
+        <div class="col-md-4"><div class="stat"><span>{% trans "Online booking" %}</span><strong>{% if object.is_bookable %}{% trans "Yes" %}{% else %}{% trans "No" %}{% endif %}</strong></div></div>
+      </div>
+    </div>
+    <div class="col-lg-4"><div class="info-panel"><h3>{% trans "Ready?" %}</h3><a class="btn btn-primary w-100" href="{% url 'booking_create' %}">{% trans "Book this service" %}</a></div></div>
+  </div>
+</section>
+{% endblock %}

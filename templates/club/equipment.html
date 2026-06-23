@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% load i18n localize %}
+{% block content %}
+<section class="page-hero"><div class="container py-5"><h1>{% trans "Equipment" %}</h1></div></section>
+<section class="container py-5"><div class="row g-3">{% for item in equipment %}<div class="col-md-6 col-lg-3"><article class="card h-100">{% if item.image %}<img class="card-img-top menu-img" src="{{ item.image.url }}" alt="{{ item|localize_field:"name" }}">{% endif %}<div class="card-body"><h2 class="h5">{{ item|localize_field:"name" }}</h2><p>{{ item|localize_field:"description" }}</p></div></article></div>{% endfor %}</div></section>
+{% endblock %}

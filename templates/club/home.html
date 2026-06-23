@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load i18n localize %}
+{% block content %}
+<section class="hero">
+  <div class="container py-5">
+    <div class="row align-items-center hero-tall">
+      <div class="col-lg-7">
+        <h1 class="display-4 fw-bold">{{ site_settings|localize_field:"hero_title" }}</h1>
+        <p class="lead">{{ site_settings|localize_field:"hero_subtitle" }}</p>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-primary btn-lg" href="{% url 'booking_create' %}">{% trans 'Book service' %}</a>
+          <a class="btn btn-outline-light btn-lg" href="https://wa.me/{{ site_settings.whatsapp_number }}">{% trans 'WhatsApp' %}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container stats-row py-4">
+  <div class="row g-3">
+    <div class="col-6 col-lg-3"><div class="stat"><span>{% trans "Services" %}</span><strong>{{ services|length }}</strong></div></div>
+    <div class="col-6 col-lg-3"><div class="stat"><span>{% trans "Plans" %}</span><strong>{{ plans|length }}</strong></div></div>
+    <div class="col-6 col-lg-3"><div class="stat"><span>{% trans "Staff" %}</span><strong>{{ trainers|length }}</strong></div></div>
+    <div class="col-6 col-lg-3"><div class="stat"><span>{% trans "Open daily" %}</span><strong>10-22</strong></div></div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="section-head"><h2>{% trans 'Services' %}</h2><p>{% trans 'Massage is available for booking. Steam room and sauna are included with eligible services.' %}</p></div>
+  <div class="row g-3">
+    {% for service in services %}
+      <div class="col-md-6 col-lg-3">
+        <article class="card h-100"><div class="card-body">
+          <h3 class="h5">{{ service|localize_field:"title" }}</h3>
+          <p>{{ service|localize_field:"description"|default:"Wellness service" }}</p>
+          <strong>{% if service.price_tl == 0 %}{% trans "Included" %}{% else %}{{ service.price_tl }} TL{% endif %}</strong>
+          {% if service.is_bookable %}<span class="badge text-bg-success ms-2">{% trans 'Bookable' %}</span>{% endif %}
+          <div class="mt-3"><a href="{% url 'service_detail' service.kind %}">{% trans "Details" %}</a></div>
+        </div></article>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="band py-5">
+  <div class="container">
+    <div class="section-head"><h2>{% trans 'Membership Plans' %}</h2></div>
+    <div class="row g-3">
+      {% for plan in plans %}
+        <div class="col-md-4"><article class="card h-100"><div class="card-body">
+          <h3 class="h5">{{ plan|localize_field:"name" }}</h3>
+          <p>{{ plan|localize_field:"description" }}</p>
+          <p class="fs-4 fw-bold">{{ plan.price_tl }} TL</p>
+          <a class="btn btn-outline-primary" href="{% url 'membership_request' %}">{% trans 'Request' %}</a>
+        </div></article></div>
+      {% endfor %}
+    </div>
+    <a class="btn btn-primary mt-4" href="{% url 'membership_plans' %}">{% trans "See all plans" %}</a>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="section-head"><h2>{% trans "Why choose us" %}</h2></div>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="info-panel h-100"><h3 class="h5">{% trans "One account" %}</h3><p>{% trans "Bookings, payments and membership status live together." %}</p></div></div>
+    <div class="col-md-4"><div class="info-panel h-100"><h3 class="h5">{% trans "Recovery focused" %}</h3><p>{% trans "Gym, sauna, steam and massage support the full routine." %}</p></div></div>
+    <div class="col-md-4"><div class="info-panel h-100"><h3 class="h5">{% trans "Clean operations" %}</h3><p>{% trans "Internal dashboard keeps bookings, cleaning and messages visible." %}</p></div></div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="section-head"><h2>{% trans "Customer reviews" %}</h2></div>
+  <div class="row g-3">{% for review in reviews %}<div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body"><h3 class="h5">{{ review.full_name }}</h3><p>{{ review.comment }}</p><strong>{{ review.rating_staff }}/5</strong></div></div></div>{% endfor %}</div>
+</section>
+
+<section class="band py-5">
+  <div class="container">
+    <h2>{% trans 'FAQ' %}</h2>
+    <div class="accordion" id="faq">
+      {% for faq in faqs %}
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq{{ faq.id }}">{{ faq|localize_field:"question" }}</button></h3>
+          <div id="faq{{ faq.id }}" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">{{ faq|localize_field:"answer" }}</div></div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="row g-4 align-items-center">
+    <div class="col-lg-5"><h2>{% trans "Find us" %}</h2><p>{{ site_settings|localize_field:"address" }}</p><a class="btn btn-success" href="https://wa.me/{{ site_settings.whatsapp_number }}">{% trans "WhatsApp" %}</a></div>
+    <div class="col-lg-7"><div class="ratio ratio-16x9 map-box"><iframe loading="lazy" src="https://maps.google.com/maps?q={{ site_settings|localize_field:"address"|urlencode }}&output=embed"></iframe></div></div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="container py-5 narrow">
+  <h1>{% trans 'Membership Verification' %}</h1>
+  <div class="card">
+    <div class="card-body">
+      <span class="badge {% if object.status == 'active' %}text-bg-success{% else %}text-bg-secondary{% endif %}">{{ object.get_status_display }}</span>
+      <h2 class="h4 mt-3">{{ object.user.get_full_name|default:object.user.username }}</h2>
+      <dl class="row">
+        <dt class="col-sm-4">{% trans "Reference" %}</dt><dd class="col-sm-8">{{ object.reference_code }}</dd>
+        <dt class="col-sm-4">{% trans "Start" %}</dt><dd class="col-sm-8">{{ object.start_date }}</dd>
+        <dt class="col-sm-4">{% trans "End" %}</dt><dd class="col-sm-8">{{ object.end_date }}</dd>
+        <dt class="col-sm-4">{% trans "Valid today" %}</dt><dd class="col-sm-8">{% if object.is_valid_today %}{% trans "Yes" %}{% else %}{% trans "No" %}{% endif %}</dd>
+      </dl>
+      {% if user.is_authenticated and user.is_internal %}
+        <form method="post">{% csrf_token %}<button class="btn btn-primary">{% trans "Check in member" %}</button></form>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

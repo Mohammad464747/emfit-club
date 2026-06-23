@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% load localize %}
+{% block content %}
+<article class="container py-5 narrow"><h1>{{ object|localize_field:"title" }}</h1><p class="text-secondary">{{ object.published_at|date:"d M Y" }}</p>{% if object.cover_image %}<img class="img-fluid rounded mb-4" src="{{ object.cover_image.url }}" alt="{{ object|localize_field:"title" }}">{% endif %}<div class="article-body">{{ object|localize_field:"body"|linebreaks }}</div></article>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% load i18n localize %}
+{% block content %}
+<section class="page-hero"><div class="container py-5"><h1>{% trans "Offers & Discounts" %}</h1></div></section>
+<section class="container py-5"><div class="row g-3">{% for offer in offers %}<div class="col-md-6 col-lg-4"><article class="card h-100 offer-card"><div class="card-body"><span class="badge text-bg-warning">%{{ offer.discount_percent }}</span><h2 class="h4 mt-3">{{ offer|localize_field:"title" }}</h2><p>{{ offer|localize_field:"description" }}</p><small>{{ offer.starts_at|date:"d M" }} - {{ offer.ends_at|date:"d M Y" }}</small></div></article></div>{% endfor %}</div></section>
+{% endblock %}

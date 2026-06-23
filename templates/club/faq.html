@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% load i18n localize %}
+{% block content %}
+<section class="page-hero"><div class="container py-5"><h1>{% trans "FAQ" %}</h1></div></section>
+<section class="container py-5 narrow"><div class="accordion" id="faqPage">{% for faq in faqs %}<div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqp{{ faq.id }}">{{ faq|localize_field:"question" }}</button></h2><div id="faqp{{ faq.id }}" class="accordion-collapse collapse" data-bs-parent="#faqPage"><div class="accordion-body">{{ faq|localize_field:"answer" }}</div></div></div>{% endfor %}</div></section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="container py-5 narrow">
+  <h1>{% trans 'Booking received' %}</h1>
+  <p>{% trans 'Your booking was saved. The team will confirm it soon.' %}</p>
+  <a class="btn btn-primary" href="{% url 'home' %}">{% trans 'Back home' %}</a>
+</section>
+{% endblock %}

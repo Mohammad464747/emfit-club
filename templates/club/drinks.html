@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% load i18n localize %}
+{% block content %}
+<section class="page-hero"><div class="container py-5"><h1>{% trans "Drinks & Bar Menu" %}</h1></div></section>
+<section class="container py-5"><div class="row g-3">{% for drink in drinks %}<div class="col-md-6 col-lg-3"><article class="card h-100">{% if drink.image %}<img loading="lazy" class="card-img-top menu-img" src="{{ drink.image.url }}" alt="{{ drink|localize_field:"name" }}">{% endif %}<div class="card-body"><h2 class="h5">{{ drink|localize_field:"name" }}</h2><p>{{ drink|localize_field:"description" }}</p><strong>{{ drink.price_tl }} TL</strong></div></article></div>{% endfor %}</div></section>
+{% endblock %}

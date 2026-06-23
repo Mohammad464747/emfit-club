@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% load i18n localize %}
+{% block content %}
+<section class="page-hero"><div class="container py-5"><h1>{% trans "Transformation Stories" %}</h1></div></section>
+<section class="container py-5"><div class="row g-3">{% for story in stories %}<div class="col-md-6"><article class="card h-100"><div class="row g-0">{% if story.before_image %}<div class="col-6"><img class="img-fluid h-100 object-fit-cover" src="{{ story.before_image.url }}" alt="{{ story|localize_field:"title" }}"></div>{% endif %}{% if story.after_image %}<div class="col-6"><img class="img-fluid h-100 object-fit-cover" src="{{ story.after_image.url }}" alt="{{ story|localize_field:"title" }}"></div>{% endif %}</div><div class="card-body"><h2 class="h4">{{ story|localize_field:"title" }}</h2><p>{{ story|localize_field:"story" }}</p></div></article></div>{% endfor %}</div></section>
+{% endblock %}

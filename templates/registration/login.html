@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="container py-5 narrow">
+  <h1>{% trans "Login" %}</h1>
+  <form method="post" class="form-panel card card-body">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary">{% trans "Login" %}</button>
+    <a href="{% url 'password_reset' %}">{% trans "Forgot password?" %}</a>
+  </form>
+</section>
+{% endblock %}

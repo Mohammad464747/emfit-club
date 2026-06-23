@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>{{ title }}</h1>
+    <a class="btn btn-outline-primary" href="{% url 'dashboard' %}">{% trans "Dashboard" %}</a>
+  </div>
+  <form class="row g-2 mb-3" method="get">
+    <div class="col-md-6"><input class="form-control" type="search" name="q" value="{{ search }}" placeholder="{% trans 'Search' %}"></div>
+    <div class="col-md-2"><button class="btn btn-primary w-100">{% trans "Filter" %}</button></div>
+  </form>
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead><tr>{% for field in fields %}<th>{{ field }}</th>{% endfor %}<th>{% trans "Actions" %}</th></tr></thead>
+      <tbody>
+        {% for obj, values in rows %}<tr>{% for value in values %}<td>{{ value }}</td>{% endfor %}<td class="text-nowrap">
+          {% if title == "Bookings" %}
+            <form class="d-inline" method="post" action="{% url 'dashboard_action' 'booking' obj.pk 'confirm' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-success">{% trans "Confirm" %}</button></form>
+            <form class="d-inline" method="post" action="{% url 'dashboard_action' 'booking' obj.pk 'complete' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-primary">{% trans "Complete" %}</button></form>
+            <form class="d-inline" method="post" action="{% url 'dashboard_action' 'booking' obj.pk 'cancel' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">{% trans "Cancel" %}</button></form>
+          {% elif title == "Complaints" %}
+            <form class="d-inline" method="post" action="{% url 'dashboard_action' 'complaint' obj.pk 'resolve' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-success">{% trans "Resolve" %}</button></form>
+          {% elif title == "Contact Messages" %}
+            <form class="d-inline" method="post" action="{% url 'dashboard_action' 'contact' obj.pk 'resolve' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-success">{% trans "Resolve" %}</button></form>
+          {% elif title == "Payments" %}
+            <form class="d-inline" method="post" action="{% url 'dashboard_action' 'payment' obj.pk 'paid' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-success">{% trans "Mark paid" %}</button></form>
+          {% endif %}
+        </td></tr>{% empty %}<tr><td colspan="{{ fields|length|add:1 }}">{% trans "No records." %}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

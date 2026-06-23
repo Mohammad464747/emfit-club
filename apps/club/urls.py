@@ -1,0 +1,37 @@
+from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    path("", views.HomeView.as_view(), name="home"),
+    path("accounts/register/", views.RegisterView.as_view(), name="register"),
+    path("about/", views.AboutView.as_view(), name="about"),
+    path("services/", views.ServicesView.as_view(), name="services"),
+    path("services/<slug:kind>/", views.ServiceDetailView.as_view(), name="service_detail"),
+    path("membership/plans/", views.MembershipPlansView.as_view(), name="membership_plans"),
+    path("membership/request/", views.MembershipRequestView.as_view(), name="membership_request"),
+    path("membership/me/", views.MyMembershipView.as_view(), name="my_membership"),
+    path("trainers/", views.StaffView.as_view(), name="staff"),
+    path("drinks/", views.DrinksView.as_view(), name="drinks"),
+    path("faq/", views.FAQView.as_view(), name="faq"),
+    path("contact/", views.ContactView.as_view(), name="contact"),
+    path("reviews/", views.ReviewsView.as_view(), name="reviews"),
+    path("offers/", views.OffersView.as_view(), name="offers"),
+    path("transformations/", views.TransformationStoriesView.as_view(), name="transformations"),
+    path("equipment/", views.EquipmentView.as_view(), name="equipment"),
+    path("booking/", views.BookingCreateView.as_view(), name="booking_create"),
+    path("booking/success/", views.BookingSuccessView.as_view(), name="booking_success"),
+    path("booking/<int:pk>/edit/", views.BookingUpdateView.as_view(), name="booking_edit"),
+    path("booking/<int:pk>/cancel/", views.BookingCancelView.as_view(), name="booking_cancel"),
+    path("booking/waitlist/", views.WaitlistCreateView.as_view(), name="waitlist_create"),
+    path("booking/available-staff/", views.AvailableStaffView.as_view(), name="available_staff"),
+    path("booking/available-slots/", views.AvailableSlotsView.as_view(), name="available_slots"),
+    path("me/profile/", views.MyProfileView.as_view(), name="my_profile"),
+    path("me/bookings/", views.MyBookingsView.as_view(), name="my_bookings"),
+    path("me/payments/", views.MyPaymentsView.as_view(), name="my_payments"),
+    path("reviews/new/", views.ReviewCreateView.as_view(), name="review_create"),
+    path("complaints/new/", views.ComplaintCreateView.as_view(), name="complaint_create"),
+    path("terms/", views.StaticPolicyView.as_view(page_title="Terms & Conditions"), name="terms"),
+    path("privacy/", views.StaticPolicyView.as_view(page_title="Privacy Policy"), name="privacy"),
+    path("sitemap.xml", views.EmfitSitemapView.as_view(), name="sitemap"),
+]

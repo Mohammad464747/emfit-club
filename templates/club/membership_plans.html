@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n localize %}
+{% block content %}
+<section class="page-hero"><div class="container py-5"><h1>{% trans "Membership Plans" %}</h1><p class="lead">{% trans "Choose a plan and keep your QR card in your account." %}</p></div></section>
+<section class="container py-5"><div class="row g-3">
+{% for plan in plans %}
+  <div class="col-md-4"><article class="card h-100 plan-card"><div class="card-body">
+    <h2 class="h4">{{ plan|localize_field:"name" }}</h2><p>{{ plan|localize_field:"description" }}</p><p class="display-6 fw-bold">{{ plan.price_tl }} TL</p>
+    <ul>{% for feature in plan.features.all %}<li>{{ feature|localize_field:"title" }}</li>{% empty %}<li>{% trans "Club access and member support." %}</li>{% endfor %}</ul>
+    <a class="btn btn-primary w-100" href="{% url 'membership_request' %}">{% trans "Request plan" %}</a>
+  </div></article></div>
+{% endfor %}
+</div></section>
+{% endblock %}

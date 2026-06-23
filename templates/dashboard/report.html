@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n localize %}
+{% block content %}
+<section class="container py-5">
+  <h1>{% trans "Monthly Report" %}</h1>
+  <div class="row g-3 my-3">
+    <div class="col-md-3"><div class="stat"><span>{% trans "Bookings" %}</span><strong>{{ month_bookings }}</strong></div></div>
+    <div class="col-md-3"><div class="stat"><span>{% trans "Sales" %}</span><strong>{{ monthly_sales }}</strong></div></div>
+    <div class="col-md-3"><div class="stat"><span>{% trans "Expiring" %}</span><strong>{{ expiring_memberships }}</strong></div></div>
+    <div class="col-md-3"><div class="stat"><span>{% trans "Reviews" %}</span><strong>{{ avg_staff|floatformat:1 }}</strong></div></div>
+  </div>
+  <h2 class="h4">{% trans "Most requested services" %}</h2>
+  <div class="list-group">{% for service in top_services %}<div class="list-group-item d-flex justify-content-between"><span>{{ service|localize_field:"title" }}</span><strong>{{ service.total }}</strong></div>{% endfor %}</div>
+</section>
+{% endblock %}

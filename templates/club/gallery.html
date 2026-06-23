@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n localize %}
+{% block content %}
+<section class="page-hero"><div class="container py-5"><h1>{% trans "Gallery" %}</h1></div></section>
+<section class="container py-5">
+  <div class="d-flex flex-wrap gap-2 mb-4">
+    <a class="btn btn-sm {% if not selected_category %}btn-primary{% else %}btn-outline-primary{% endif %}" href="{% url 'gallery' %}">{% trans "All" %}</a>
+    {% for category in categories %}<a class="btn btn-sm {% if selected_category == category %}btn-primary{% else %}btn-outline-primary{% endif %}" href="?category={{ category }}">{{ category }}</a>{% endfor %}
+  </div>
+  <div class="gallery-grid">{% for image in images %}<figure>{% if image.image %}<img loading="lazy" src="{{ image.image.url }}" alt="{{ image|localize_field:"alt_text" }}">{% endif %}<figcaption>{{ image|localize_field:"title" }}</figcaption></figure>{% empty %}<p>{% trans "Gallery images will appear here." %}</p>{% endfor %}</div>
+</section>
+{% endblock %}

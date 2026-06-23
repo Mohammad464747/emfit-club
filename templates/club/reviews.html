@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="page-hero"><div class="container py-5"><h1>{% trans "Reviews" %}</h1><a class="btn btn-primary" href="{% url 'review_create' %}">{% trans "Leave a review" %}</a></div></section>
+<section class="container py-5"><div class="row g-3">{% for review in reviews %}<div class="col-md-6 col-lg-4"><article class="card h-100"><div class="card-body"><h2 class="h5">{{ review.full_name }}</h2><p>{{ review.comment }}</p><strong>{{ review.rating_staff }}/5</strong></div></article></div>{% endfor %}</div></section>
+{% endblock %}

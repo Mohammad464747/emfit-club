@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n localize %}
+{% block content %}
+<section class="page-hero"><div class="container py-5"><h1>{% trans "Trainers & Staff" %}</h1></div></section>
+<section class="container py-5"><div class="row g-3">
+{% for member in staff_members %}
+  <div class="col-md-6 col-lg-4"><article class="card h-100"><div class="card-body"><span class="badge text-bg-secondary">{{ member.get_staff_type_display }}</span><h2 class="h4 mt-3">{{ member.display_name }}</h2><p>{{ member|localize_field:"bio" }}</p><small>{{ member.contact_note }}</small></div></article></div>
+{% endfor %}
+</div></section>
+{% endblock %}

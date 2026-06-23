@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% load i18n localize %}
+{% block content %}
+<section class="page-hero"><div class="container py-5"><h1>{% trans "Contact Us" %}</h1><p class="lead">{{ site_settings|localize_field:"address" }}</p></div></section>
+<section class="container py-5"><div class="row g-4"><div class="col-lg-6"><form method="post" class="form-panel card card-body">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">{% trans "Send" %}</button></form></div><div class="col-lg-6"><div class="ratio ratio-16x9 map-box"><iframe loading="lazy" src="https://maps.google.com/maps?q={{ site_settings|localize_field:"address"|urlencode }}&output=embed"></iframe></div></div></div></section>
+{% endblock %}

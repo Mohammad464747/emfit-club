@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n localize %}
+{% block content %}
+<section class="page-hero"><div class="container py-5"><h1>{% trans "Services" %}</h1><p class="lead">{% trans "Training, recovery and wellness services in one place." %}</p></div></section>
+<section class="container py-5">
+  <div class="row g-3">
+    {% for service in services %}
+      <div class="col-md-6 col-xl-3">
+        <article class="card service-card h-100">
+          <div class="card-body">
+            <span class="badge text-bg-light">{{ service.get_kind_display }}</span>
+            <h2 class="h4 mt-3">{{ service|localize_field:"title" }}</h2>
+            <p>{{ service|localize_field:"description"|default:"Premium club service." }}</p>
+            {% if service.price_tl == 0 %}
+              <p class="fs-6 fw-bold text-success">{% trans "Included with eligible services" %}</p>
+            {% else %}
+              <p class="fs-5 fw-bold">{{ service.price_tl }} TL</p>
+            {% endif %}
+            <a class="btn btn-outline-primary" href="{% url 'service_detail' service.kind %}">{% trans "Details" %}</a>
+            {% if service.is_bookable %}<a class="btn btn-primary" href="{% url 'booking_create' %}">{% trans "Book" %}</a>{% endif %}
+          </div>
+        </article>
+      </div>
+    {% empty %}
+      <p>{% trans "Services will appear here soon." %}</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
