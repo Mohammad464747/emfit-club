@@ -24,22 +24,30 @@ class TranslatedFieldsMixin:
 
 
 class SiteSetting(TranslatedFieldsMixin, models.Model):
-    club_name = models.CharField(max_length=120, default="Emfit Club")
+    club_name = models.CharField(max_length=120, default="Aleef Döner & Aleef Kasap")
     address_tr = models.CharField(max_length=255)
+    address_ar = models.CharField(max_length=255, blank=True)
     address_en = models.CharField(max_length=255, blank=True)
     phone_number = models.CharField(max_length=32)
     whatsapp_number = models.CharField(max_length=32)
     contact_email = models.EmailField(blank=True)
+    trendyol_url = models.URLField(blank=True)
+    migros_yemek_url = models.URLField(blank=True)
+    yemeksepeti_url = models.URLField(blank=True)
+    instagram_url = models.URLField(blank=True)
     google_maps_embed_api_key = models.CharField(max_length=255, blank=True)
     google_maps_place_or_query = models.CharField(max_length=255, blank=True)
     opening_time = models.TimeField(default="10:00")
     closing_time = models.TimeField(default="22:00")
     logo = models.ImageField(upload_to=dated_upload_path, blank=True, validators=[validate_image_upload])
     hero_title_tr = models.CharField(max_length=160)
+    hero_title_ar = models.CharField(max_length=160, blank=True)
     hero_title_en = models.CharField(max_length=160, blank=True)
     hero_subtitle_tr = models.TextField(blank=True)
+    hero_subtitle_ar = models.TextField(blank=True)
     hero_subtitle_en = models.TextField(blank=True)
     footer_text_tr = models.CharField(max_length=255, blank=True)
+    footer_text_ar = models.CharField(max_length=255, blank=True)
     footer_text_en = models.CharField(max_length=255, blank=True)
 
     def save(self, *args, **kwargs):
@@ -48,6 +56,206 @@ class SiteSetting(TranslatedFieldsMixin, models.Model):
 
     def __str__(self):
         return self.club_name
+
+
+class ThemeSetting(models.Model):
+    primary_color = models.CharField(max_length=16, default="#f97316")
+    secondary_color = models.CharField(max_length=16, default="#111111")
+    accent_color = models.CharField(max_length=16, default="#ffffff")
+    allow_extra_public_sections = models.BooleanField(default=False)
+
+    def save(self, *args, **kwargs):
+        self.pk = 1
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return "Theme settings"
+
+
+class ExternalOrderChannel(models.Model):
+    class Channel(models.TextChoices):
+        WHATSAPP = "whatsapp", "WhatsApp"
+        TRENDYOL = "trendyol", "Trendyol Yemek"
+        MIGROS = "migros", "Migros Yemek"
+        YEMEKSEPETI = "yemeksepeti", "Yemeksepeti"
+
+    channel = models.CharField(max_length=32, choices=Channel.choices, unique=True)
+    label_tr = models.CharField(max_length=80)
+    label_ar = models.CharField(max_length=80, blank=True)
+    label_en = models.CharField(max_length=80, blank=True)
+    url = models.URLField(blank=True)
+    is_enabled = models.BooleanField(default=True)
+    display_order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ("display_order", "channel")
+
+    def __str__(self):
+        return self.label_tr
+
+
+class MenuSection(TranslatedFieldsMixin, models.Model):
+    slug = models.SlugField(unique=True)
+    title_tr = models.CharField(max_length=120)
+    title_ar = models.CharField(max_length=120, blank=True)
+    title_en = models.CharField(max_length=120, blank=True)
+    description_tr = models.TextField(blank=True)
+    description_ar = models.TextField(blank=True)
+    description_en = models.TextField(blank=True)
+    is_default = models.BooleanField(default=True)
+    is_visible = models.BooleanField(default=True)
+    show_on_homepage = models.BooleanField(default=True)
+    show_on_menu_page = models.BooleanField(default=True)
+    show_on_shawarma_page = models.BooleanField(default=False)
+    show_on_grills_page = models.BooleanField(default=False)
+    show_on_raw_meat_page = models.BooleanField(default=False)
+    display_order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ("display_order", "title_tr")
+        verbose_name = "Menu Section"
+        verbose_name_plural = "Menu Sections"
+
+    def __str__(self):
+        return self.title_tr
+
+
+class MenuGroup(TranslatedFieldsMixin, models.Model):
+    section = models.ForeignKey(MenuSection, on_delete=models.CASCADE, related_name="groups")
+    slug = models.SlugField()
+    title_tr = models.CharField(max_length=120)
+    title_ar = models.CharField(max_length=120, blank=True)
+    title_en = models.CharField(max_length=120, blank=True)
+    description_tr = models.TextField(blank=True)
+    description_ar = models.TextField(blank=True)
+    description_en = models.TextField(blank=True)
+    is_visible = models.BooleanField(default=True)
+    display_order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ("display_order", "title_tr")
+        unique_together = ("section", "slug")
+        verbose_name = "Menu Group"
+        verbose_name_plural = "Menu Groups"
+
+    def __str__(self):
+        return f"{self.section} / {self.title_tr}"
+
+
+class ProductImage(TranslatedFieldsMixin, models.Model):
+    title_tr = models.CharField(max_length=120, blank=True)
+    title_ar = models.CharField(max_length=120, blank=True)
+    title_en = models.CharField(max_length=120, blank=True)
+    image = models.ImageField(upload_to=dated_upload_path, validators=[validate_image_upload])
+    alt_text_tr = models.CharField(max_length=160, blank=True)
+    alt_text_ar = models.CharField(max_length=160, blank=True)
+    alt_text_en = models.CharField(max_length=160, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("-created_at",)
+        verbose_name = "Media Image"
+        verbose_name_plural = "Media"
+
+    def __str__(self):
+        return self.title_tr or self.image.name
+
+
+class Product(TranslatedFieldsMixin, models.Model):
+    class UnitType(models.TextChoices):
+        PIECE = "piece", _("Piece")
+        GRAM = "g", _("Gram")
+        KILOGRAM = "kg", _("Kilogram")
+        PLATE = "plate", _("Plate")
+        MENU = "menu", _("Menu")
+        SANDWICH = "sandwich", _("Sandwich")
+        WRAP = "wrap", _("Wrap")
+        OTHER = "other", _("Other")
+
+    internal_name = models.CharField(max_length=160)
+    slug = models.SlugField()
+    section = models.ForeignKey(MenuSection, on_delete=models.PROTECT, related_name="products")
+    group = models.ForeignKey(MenuGroup, on_delete=models.PROTECT, related_name="products")
+    sku = models.CharField(max_length=64, blank=True)
+    name_tr = models.CharField(max_length=160)
+    name_ar = models.CharField(max_length=160, blank=True)
+    name_en = models.CharField(max_length=160, blank=True)
+    short_description_tr = models.TextField(blank=True)
+    short_description_ar = models.TextField(blank=True)
+    short_description_en = models.TextField(blank=True)
+    base_price = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
+    currency = models.CharField(max_length=8, default="TRY")
+    unit_type = models.CharField(max_length=24, choices=UnitType.choices, default=UnitType.OTHER)
+    unit_value = models.CharField(max_length=40, blank=True)
+    unit_label_tr = models.CharField(max_length=80, blank=True)
+    unit_label_ar = models.CharField(max_length=80, blank=True)
+    unit_label_en = models.CharField(max_length=80, blank=True)
+    image = models.ForeignKey(ProductImage, on_delete=models.SET_NULL, null=True, blank=True)
+    image_alt_tr = models.CharField(max_length=160, blank=True)
+    image_alt_ar = models.CharField(max_length=160, blank=True)
+    image_alt_en = models.CharField(max_length=160, blank=True)
+    is_available = models.BooleanField(default=True)
+    is_visible = models.BooleanField(default=True)
+    is_featured = models.BooleanField(default=False)
+    is_spicy = models.BooleanField(default=False)
+    badge_tr = models.CharField(max_length=60, blank=True)
+    badge_ar = models.CharField(max_length=60, blank=True)
+    badge_en = models.CharField(max_length=60, blank=True)
+    sort_order = models.PositiveIntegerField(default=0)
+    notes_internal = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("group__display_order", "sort_order", "name_tr")
+        unique_together = ("group", "slug")
+        verbose_name = "Product"
+        verbose_name_plural = "Products"
+
+    def __str__(self):
+        return self.internal_name
+
+    def save(self, *args, **kwargs):
+        # A product's section always follows its selected group. This keeps
+        # admin moves consistent even when products are edited in bulk.
+        if self.group_id:
+            self.section_id = self.group.section_id
+        super().save(*args, **kwargs)
+
+    @property
+    def price_display(self):
+        value = int(self.base_price) if self.base_price == int(self.base_price) else self.base_price
+        return f"{value} ₺"
+
+
+class ProductVariant(models.Model):
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="variants")
+    label_tr = models.CharField(max_length=120)
+    label_ar = models.CharField(max_length=120, blank=True)
+    label_en = models.CharField(max_length=120, blank=True)
+    price_delta = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    is_available = models.BooleanField(default=True)
+    display_order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ("display_order", "label_tr")
+
+    def __str__(self):
+        return self.label_tr
+
+
+class AuditLog(models.Model):
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True)
+    action = models.CharField(max_length=80)
+    object_label = models.CharField(max_length=180)
+    created_at = models.DateTimeField(auto_now_add=True)
+    notes = models.TextField(blank=True)
+
+    class Meta:
+        ordering = ("-created_at",)
+
+    def __str__(self):
+        return f"{self.action}: {self.object_label}"
 
 
 class Staff(TranslatedFieldsMixin, models.Model):

@@ -1,0 +1,145 @@
+:root {
+  --primary: #111111;
+  --secondary: #f97316;
+  --accent: #fff7ed;
+  --primary-fg: #ffffff;
+  --link-fg: #b45309;
+  --link-hover-color: #7c2d12;
+  --button-bg: #f97316;
+  --button-hover-bg: #ea580c;
+  --default-button-bg: #111111;
+  --default-button-hover-bg: #2b2b2b;
+}
+
+#header {
+  background: #111111;
+  border-bottom: 4px solid #f97316;
+}
+
+#branding h1,
+#branding h1 a:link,
+#branding h1 a:visited {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.module h2,
+.module caption,
+.inline-group h2 {
+  background: #111111;
+}
+
+div.breadcrumbs {
+  background: #2b2b2b;
+}
+
+.button,
+input[type=submit],
+input[type=button],
+.submit-row input,
+a.button {
+  border-radius: 6px;
+}
+
+.object-tools a:link,
+.object-tools a:visited {
+  background: #f97316;
+  color: #111111;
+  font-weight: 700;
+}
+
+.object-tools a:hover {
+  background: #ea580c;
+}
+
+#content-main .module,
+.inline-group {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.aligned label {
+  font-weight: 700;
+}
+
+#nav-sidebar,
+.toggle-nav-sidebar {
+  display: none !important;
+}
+
+.main.shifted > #nav-sidebar + .content,
+.main > #nav-sidebar + .content {
+  max-width: 100%;
+}
+
+.aleef-admin-dashboard {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.aleef-admin-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #111111, #2b170b);
+  color: #ffffff;
+}
+
+.aleef-admin-hero h1 {
+  margin: 0 0 4px;
+  color: #ffffff;
+}
+
+.aleef-admin-hero p {
+  margin: 0;
+  color: #fed7aa;
+}
+
+.aleef-admin-stats,
+.aleef-admin-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.aleef-admin-stats div,
+.aleef-admin-actions a {
+  padding: 14px;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+  background: #fff7ed;
+}
+
+.aleef-admin-stats span {
+  display: block;
+  color: #7c2d12;
+  font-weight: 700;
+}
+
+.aleef-admin-stats strong {
+  display: block;
+  margin-top: 4px;
+  color: #111111;
+  font-size: 28px;
+}
+
+.aleef-admin-actions a {
+  color: #111111;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.aleef-admin-actions a:hover {
+  border-color: #f97316;
+}
+
+@media (max-width: 720px) {
+  .aleef-admin-hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

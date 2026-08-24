@@ -830,3 +830,84 @@ msgstr "Üyelik"
 
 msgid "Turkish bath"
 msgstr "Türk hamamı"
+
+msgid "Menu"
+msgstr "Menü"
+
+msgid "Admin login"
+msgstr "Yönetici girişi"
+
+msgid "Shawarma"
+msgstr "Döner"
+
+msgid "Grills"
+msgstr "Izgaralar"
+
+msgid "Raw Meat"
+msgstr "Çiğ Et"
+
+msgid "Order"
+msgstr "Sipariş"
+
+msgid "View Menu"
+msgstr "Menüyü Gör"
+
+msgid "Order on WhatsApp"
+msgstr "WhatsApp'tan Sipariş Ver"
+
+msgid "Three menus, one clear experience"
+msgstr "Üç menü, tek ve net deneyim"
+
+msgid "Browse shawarma, grills and raw meat with live prices and editable groups."
+msgstr "Döner, ızgara ve çiğ et ürünlerini güncel fiyatlarla inceleyin."
+
+msgid "Order channels"
+msgstr "Sipariş kanalları"
+
+msgid "Online checkout is intentionally outside the site. Use any active external channel."
+msgstr "Siparişinizi tamamlamak için aktif harici kanallardan birini kullanın."
+
+msgid "Map"
+msgstr "Harita"
+
+msgid "Choose one of the three main Aleef menus."
+msgstr "Aleef'in üç ana menüsünden birini seçin."
+
+msgid "Search menu"
+msgstr "Menüde ara"
+
+msgid "All groups"
+msgstr "Tüm gruplar"
+
+msgid "Available"
+msgstr "Mevcut"
+
+msgid "Popular"
+msgstr "Popüler"
+
+msgid "Spicy"
+msgstr "Acılı"
+
+msgid "Unavailable"
+msgstr "Mevcut değil"
+
+msgid "No groups are visible yet."
+msgstr "Henüz görünür grup yok."
+
+msgid "No products match your filters."
+msgstr "Filtrelerinize uyan ürün bulunamadı."
+
+msgid "Scan to view the menu"
+msgstr "Menüyü görüntülemek için tarayın"
+
+msgid "Scan this QR code with your phone to open the full menu."
+msgstr "Tam menüyü açmak için bu QR kodunu telefonunuzla tarayın."
+
+msgid "Open menu"
+msgstr "Menüyü aç"
+
+msgid "QR code for the menu"
+msgstr "Menü QR kodu"
+
+msgid "Menu groups"
+msgstr "Menü grupları"

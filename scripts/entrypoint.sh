@@ -12,7 +12,7 @@ done
 python manage.py migrate --noinput
 python manage.py collectstatic --noinput
 python manage.py compilemessages || true
-python manage.py seed_demo
+python manage.py seed_aleef
 
 if [ "$CREATE_SUPERUSER" = "1" ]; then
   python manage.py createsuperuser --noinput || true

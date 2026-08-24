@@ -15,8 +15,12 @@ from apps.club.models import (
     Membership,
     MembershipPlan,
     MembershipRequest,
+    MenuGroup,
+    MenuSection,
     Offer,
     Payment,
+    Product,
+    ProductImage,
     Review,
     Service,
 )
@@ -40,23 +44,15 @@ class DashboardView(InternalAccessMixin, TemplateView):
     template_name = "dashboard/index.html"
 
     def get_context_data(self, **kwargs):
-        metrics = dashboard_metrics()
         context = super().get_context_data(**kwargs)
-        context.update(metrics)
         context.update(
             {
-                "new_membership_requests": MembershipRequest.objects.filter(
-                    status=MembershipRequest.Status.NEW
-                ).count(),
-                "complaint_count": Complaint.objects.count(),
-                "top_plan": MembershipPlan.objects.annotate(total=Count("membershiprequest"))
-                .order_by("-total")
-                .first(),
-                "top_service": Service.objects.annotate(total=Count("booking")).order_by("-total").first(),
-                "latest_cleaning": CleaningLog.objects.select_related("facility", "cleaned_by")[:8],
-                "recent_reviews": Review.objects.order_by("-created_at")[:5],
-                "status_labels": [row["status"] for row in metrics["status_counts"]],
-                "status_values": [row["total"] for row in metrics["status_counts"]],
+                "section_count": MenuSection.objects.count(),
+                "group_count": MenuGroup.objects.count(),
+                "product_count": Product.objects.count(),
+                "hidden_product_count": Product.objects.filter(is_visible=False).count(),
+                "unavailable_product_count": Product.objects.filter(is_available=False).count(),
+                "media_count": ProductImage.objects.count(),
             }
         )
         return context

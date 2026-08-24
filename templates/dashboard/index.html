@@ -2,78 +2,51 @@
 {% load i18n %}
 {% block content %}
 <section class="container py-5">
-  <h1>{% trans 'Analytics Dashboard' %}</h1>
+  <div class="section-head">
+    <h1>{% trans 'Menu Dashboard' %}</h1>
+    <p>{% trans 'Fast links for editing Aleef menu content.' %}</p>
+  </div>
+
   <div class="row g-3 my-3">
+    <div class="col-md-4"><div class="stat"><span>{% trans 'Menu sections' %}</span><strong>{{ section_count }}</strong></div></div>
+    <div class="col-md-4"><div class="stat"><span>{% trans 'Groups' %}</span><strong>{{ group_count }}</strong></div></div>
+    <div class="col-md-4"><div class="stat"><span>{% trans 'Products' %}</span><strong>{{ product_count }}</strong></div></div>
+    <div class="col-md-4"><div class="stat"><span>{% trans 'Hidden products' %}</span><strong>{{ hidden_product_count }}</strong></div></div>
+    <div class="col-md-4"><div class="stat"><span>{% trans 'Unavailable products' %}</span><strong>{{ unavailable_product_count }}</strong></div></div>
+    <div class="col-md-4"><div class="stat"><span>{% trans 'Media images' %}</span><strong>{{ media_count }}</strong></div></div>
+  </div>
+
+  <div class="row g-3 my-4">
     <div class="col-md-6 col-xl-3">
-      <a class="manager-tile" href="{% url 'dashboard_bookings' %}">
-        <strong>{% trans 'Manage bookings' %}</strong>
-        <span>{% trans 'Confirm, cancel, or complete reservations.' %}</span>
+      <a class="manager-tile" href="{% url 'admin:club_menusection_changelist' %}">
+        <strong>{% trans 'Manage sections' %}</strong>
+        <span>{% trans 'Choose names, order, visibility and placement.' %}</span>
       </a>
     </div>
     <div class="col-md-6 col-xl-3">
-      <a class="manager-tile" href="{% url 'dashboard_memberships' %}">
-        <strong>{% trans 'Manage memberships' %}</strong>
-        <span>{% trans 'Review active and expiring members.' %}</span>
+      <a class="manager-tile" href="{% url 'admin:club_menugroup_changelist' %}">
+        <strong>{% trans 'Manage groups' %}</strong>
+        <span>{% trans 'Move groups between sections and reorder them.' %}</span>
       </a>
     </div>
     <div class="col-md-6 col-xl-3">
-      <a class="manager-tile" href="{% url 'dashboard_contacts' %}">
-        <strong>{% trans 'Messages' %}</strong>
-        <span>{% trans 'Handle contact messages and follow-ups.' %}</span>
+      <a class="manager-tile" href="{% url 'admin:club_product_changelist' %}">
+        <strong>{% trans 'Manage products' %}</strong>
+        <span>{% trans 'Edit prices, images, availability and translations.' %}</span>
       </a>
     </div>
     <div class="col-md-6 col-xl-3">
-      <a class="manager-tile" href="{% url 'dashboard_payments' %}">
-        <strong>{% trans 'Payments' %}</strong>
-        <span>{% trans 'Track manual payments and mark paid.' %}</span>
+      <a class="manager-tile" href="{% url 'admin:club_sitesetting_changelist' %}">
+        <strong>{% trans 'Restaurant settings' %}</strong>
+        <span>{% trans 'Update contact details, order links and homepage text.' %}</span>
       </a>
     </div>
   </div>
-  <div class="d-flex flex-wrap gap-2 my-3 dashboard-nav">
-    <a class="btn btn-outline-primary btn-sm" href="{% url 'dashboard_bookings' %}">{% trans 'Bookings' %}</a>
-    <a class="btn btn-outline-primary btn-sm" href="{% url 'dashboard_memberships' %}">{% trans 'Memberships' %}</a>
-    <a class="btn btn-outline-primary btn-sm" href="{% url 'dashboard_complaints' %}">{% trans 'Complaints' %}</a>
-    <a class="btn btn-outline-primary btn-sm" href="{% url 'dashboard_cleaning' %}">{% trans 'Cleaning' %}</a>
-    <a class="btn btn-outline-primary btn-sm" href="{% url 'dashboard_offers' %}">{% trans 'Offers' %}</a>
-    <a class="btn btn-outline-primary btn-sm" href="{% url 'dashboard_payments' %}">{% trans 'Payments' %}</a>
-    <a class="btn btn-outline-primary btn-sm" href="{% url 'dashboard_monthly_report' %}">{% trans 'Monthly report' %}</a>
-    <a class="btn btn-success btn-sm" href="{% url 'dashboard_export_bookings' %}">{% trans 'Export CSV' %}</a>
-  </div>
-  <div class="row g-3 my-3">
-    <div class="col-md-3"><div class="stat"><span>{% trans 'Total bookings' %}</span><strong>{{ total_bookings }}</strong></div></div>
-    <div class="col-md-3"><div class="stat"><span>{% trans 'This month' %}</span><strong>{{ month_bookings }}</strong></div></div>
-    <div class="col-md-3"><div class="stat"><span>{% trans 'Today' %}</span><strong>{{ today_bookings }}</strong></div></div>
-    <div class="col-md-3"><div class="stat"><span>{% trans 'Sales' %}</span><strong>{{ monthly_sales }}</strong></div></div>
-    <div class="col-md-3"><div class="stat"><span>{% trans 'New memberships' %}</span><strong>{{ new_membership_requests }}</strong></div></div>
-    <div class="col-md-3"><div class="stat"><span>{% trans 'Expiring soon' %}</span><strong>{{ expiring_memberships }}</strong></div></div>
-    <div class="col-md-3"><div class="stat"><span>{% trans 'Complaints' %}</span><strong>{{ complaint_count }}</strong></div></div>
-    <div class="col-md-3"><div class="stat"><span>{% trans 'Top service' %}</span><strong class="h5">{{ top_service|default:"-" }}</strong></div></div>
-  </div>
-  <div class="row g-4">
-    <div class="col-lg-7"><div class="card"><div class="card-body"><canvas id="bookingChart" height="130"></canvas></div></div></div>
-    <div class="col-lg-5">
-      <div class="card"><div class="card-body">
-        <h2 class="h5">{% trans 'Review averages' %}</h2>
-        <p>{% trans 'Cleanliness' %}: {{ avg_cleanliness|floatformat:1 }}</p>
-        <p>{% trans 'Massage' %}: {{ avg_massage|floatformat:1 }}</p>
-        <p>{% trans 'Gym' %}: {{ avg_gym|floatformat:1 }}</p>
-        <p>{% trans 'Staff' %}: {{ avg_staff|floatformat:1 }}</p>
-      </div></div>
-    </div>
-  </div>
-  <h2 class="h4 mt-5">{% trans 'Latest cleaning logs' %}</h2>
-  <div class="list-group">
-    {% for log in latest_cleaning %}<div class="list-group-item d-flex justify-content-between"><span>{{ log.facility }}</span><span>{{ log.cleaned_at|date:"d M H:i" }}</span></div>{% endfor %}
+
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-primary" href="{% url 'admin:club_product_add' %}">{% trans 'Add product' %}</a>
+    <a class="btn btn-outline-primary" href="{% url 'admin:club_menusection_changelist' %}">{% trans 'Edit menu order' %}</a>
+    <a class="btn btn-outline-secondary" href="{% url 'home' %}">{% trans 'View public site' %}</a>
   </div>
 </section>
-{% endblock %}
-{% block scripts %}
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-{{ status_labels|json_script:"status-labels" }}
-{{ status_values|json_script:"status-values" }}
-<script>
-const labels = JSON.parse(document.getElementById('status-labels').textContent);
-const values = JSON.parse(document.getElementById('status-values').textContent);
-new Chart(document.getElementById('bookingChart'), {type: 'bar', data: {labels, datasets: [{label: 'Bookings', data: values, backgroundColor: '#0d6efd'}]}});
-</script>
 {% endblock %}

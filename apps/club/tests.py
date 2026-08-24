@@ -2,6 +2,7 @@ from datetime import date, time, timedelta
 
 from django.contrib.auth import get_user_model
 from django.core import mail
+from django.core.management import call_command
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
@@ -159,7 +160,30 @@ class ClubTests(TestCase):
     def test_language_prefix(self):
         self.assertEqual(self.client.get("/en/").status_code, 200)
 
-    def test_dashboard_member_denied(self):
-        self.client.login(username="member", password="pass")
-        self.client.raise_request_exception = False
-        self.assertEqual(self.client.get(reverse("dashboard")).status_code, 403)
+
+class AleefMenuOrganizationTests(TestCase):
+    def test_organizer_preserves_products_prices_and_expected_order(self):
+        from .models import MenuGroup, Product
+
+        call_command("seed_aleef", verbosity=0)
+        before = dict(Product.objects.values_list("pk", "base_price"))
+        call_command("organize_aleef_menu", verbosity=0)
+
+        self.assertEqual(len(before), 84)
+        self.assertEqual(dict(Product.objects.values_list("pk", "base_price")), before)
+        self.assertEqual(MenuGroup.objects.get(section__slug="shawarma-plates", slug="shawarma-plates").products.count(), 13)
+        self.assertEqual(MenuGroup.objects.get(section__slug="grill-plates", slug="grill-plates").products.count(), 18)
+        self.assertFalse(MenuGroup.objects.filter(slug__in={"needs-review", "extras-sauces"}).exists())
+        self.assertEqual(MenuGroup.objects.get(section__slug="raw-meat", slug="lamb").products.count(), 6)
+        self.assertEqual(MenuGroup.objects.get(section__slug="raw-meat", slug="beef").products.count(), 9)
+
+    def test_product_section_follows_group_when_moved(self):
+        from .models import MenuGroup, Product
+
+        call_command("seed_aleef", verbosity=0)
+        product = Product.objects.get(internal_name="Tavuk Döner Menü")
+        target_group = MenuGroup.objects.get(section__slug="grill-plates", slug="grill-plates")
+        product.group = target_group
+        product.save()
+        product.refresh_from_db()
+        self.assertEqual(product.section, target_group.section)

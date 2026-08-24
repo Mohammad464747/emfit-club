@@ -1,0 +1,28 @@
+{% load i18n localize %}
+<article class="product-card">
+  <div class="product-media">
+    {% if product.image and product.image.image %}
+      {% with alt_text=product|localize_field:"image_alt" name_text=product|localize_field:"name" %}
+        <img src="{{ product.image.image.url }}" alt="{{ alt_text|default:name_text }}" loading="lazy">
+      {% endwith %}
+    {% else %}
+      <div class="product-placeholder" aria-hidden="true">
+        <span>Aleef</span>
+      </div>
+    {% endif %}
+  </div>
+  <div class="product-body">
+    <div class="d-flex justify-content-between gap-3 align-items-start">
+      <h3>{{ product|localize_field:"name" }}</h3>
+      <strong>{{ product.price_display }}</strong>
+    </div>
+    {% with description=product|localize_field:"short_description" unit=product|localize_field:"unit_label" badge=product|localize_field:"badge" %}
+      {% if description %}<p>{{ description }}</p>{% endif %}
+      <div class="product-meta">
+        {% if unit %}<span>{{ unit }}</span>{% endif %}
+        {% if badge %}<span>{{ badge }}</span>{% endif %}
+        {% if not product.is_available %}<span>{% trans "Unavailable" %}</span>{% endif %}
+      </div>
+    {% endwith %}
+  </div>
+</article>

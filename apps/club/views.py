@@ -1,4 +1,5 @@
 from datetime import datetime
+from io import BytesIO
 
 from django.contrib import messages
 from django.contrib.auth import login
@@ -7,6 +8,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.sitemaps import Sitemap
 from django.contrib.sitemaps.views import sitemap
 from django.core.cache import cache
+from django.db.models import Prefetch, Q
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse, reverse_lazy
@@ -39,8 +41,11 @@ from .models import (
     GalleryImage,
     MembershipPlan,
     MembershipRequest,
+    ExternalOrderChannel,
+    MenuSection,
     Offer,
     Payment,
+    Product,
     Review,
     Service,
     Staff,
@@ -56,6 +61,28 @@ from .services import (
 )
 
 
+SECTION_PAGE_FLAGS = {
+    "shawarma": "show_on_shawarma_page",
+    "grills": "show_on_grills_page",
+    "raw-meat": "show_on_raw_meat_page",
+}
+
+
+def menu_qr_code(request):
+    import qrcode
+
+    menu_url = request.build_absolute_uri(reverse("menu_landing"))
+    qr = qrcode.QRCode(version=None, box_size=10, border=4)
+    qr.add_data(menu_url)
+    qr.make(fit=True)
+    image = qr.make_image(fill_color="#111111", back_color="#ffffff")
+    output = BytesIO()
+    image.save(output, format="PNG")
+    response = HttpResponse(output.getvalue(), content_type="image/png")
+    response["Cache-Control"] = "no-store"
+    return response
+
+
 class HomeView(TemplateView):
     template_name = "club/home.html"
 
@@ -63,18 +90,83 @@ class HomeView(TemplateView):
         context = super().get_context_data(**kwargs)
         context.update(
             {
-                "plans": MembershipPlan.objects.filter(is_active=True),
-                "services": Service.objects.filter(is_active=True).exclude(kind="class"),
-                "drinks": Drink.objects.filter(is_available=True),
-                "reviews": Review.objects.filter(is_approved=True).order_by("-created_at")[:6],
-                "faqs": FAQItem.objects.filter(is_active=True),
-                "facilities": Facility.objects.filter(is_active=True),
-                "offers": Offer.objects.filter(
-                    is_active=True, starts_at__lte=timezone.now(), ends_at__gte=timezone.now()
-                )[:3],
-                "trainers": Trainer.objects.filter(is_featured=True)[:4],
+                "sections": MenuSection.objects.filter(is_visible=True, show_on_homepage=True).order_by(
+                    "display_order"
+                ),
+                "gallery_images": GalleryImage.objects.filter(is_featured=True)[:6],
+                "order_channels": ExternalOrderChannel.objects.filter(is_enabled=True).exclude(url=""),
             }
         )
+        return context
+
+
+class MenuLandingView(ListView):
+    model = MenuSection
+    template_name = "club/menu_landing.html"
+    context_object_name = "sections"
+
+    def get_queryset(self):
+        return MenuSection.objects.filter(is_visible=True, show_on_menu_page=True).prefetch_related("groups")
+
+
+class MenuSectionView(DetailView):
+    model = MenuSection
+    template_name = "club/menu_section.html"
+    context_object_name = "section"
+    slug_field = "slug"
+    slug_url_kwarg = "slug"
+
+    def get_queryset(self):
+        return MenuSection.objects.filter(is_visible=True).prefetch_related("groups")
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        products = Product.objects.filter(
+            section=self.object, group__is_visible=True, is_visible=True
+        ).select_related("group", "image")
+        query = self.request.GET.get("q", "").strip()
+        group = self.request.GET.get("group", "").strip()
+        available = self.request.GET.get("available") == "1"
+        featured = self.request.GET.get("featured") == "1"
+        spicy = self.request.GET.get("spicy") == "1"
+        if query:
+            products = products.filter(
+                Q(internal_name__icontains=query)
+                | Q(name_tr__icontains=query)
+                | Q(name_ar__icontains=query)
+                | Q(name_en__icontains=query)
+            )
+        if group:
+            products = products.filter(group__slug=group)
+        if available:
+            products = products.filter(is_available=True)
+        if featured:
+            products = products.filter(is_featured=True)
+        if spicy:
+            products = products.filter(is_spicy=True)
+        context["products"] = products
+        context["groups"] = self.object.groups.filter(is_visible=True)
+        page_flag = SECTION_PAGE_FLAGS.get(self.object.slug)
+        visible_groups = Prefetch(
+            "groups",
+            queryset=self.object.groups.model.objects.filter(is_visible=True).prefetch_related(
+                Prefetch(
+                    "products",
+                    queryset=Product.objects.filter(is_visible=True, group__is_visible=True).select_related("image"),
+                    to_attr="visible_products",
+                )
+            ),
+            to_attr="visible_groups",
+        )
+        context["additional_sections"] = (
+            MenuSection.objects.filter(is_visible=True, **{page_flag: True})
+            .exclude(pk=self.object.pk)
+            .prefetch_related(visible_groups)
+            if page_flag
+            else MenuSection.objects.none()
+        )
+        context["query"] = query
+        context["selected_group"] = group
         return context
 
 

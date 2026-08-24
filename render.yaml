@@ -1,0 +1,39 @@
+databases:
+  - name: aleef-menu-db
+    plan: free
+    databaseName: aleef_menu
+    user: aleef_menu
+
+services:
+  - type: web
+    name: aleef-menu
+    runtime: python
+    plan: free
+    buildCommand: "bash build.sh"
+    preDeployCommand: "python manage.py migrate --noinput && python manage.py seed_aleef"
+    startCommand: "gunicorn config.wsgi:application --bind 0.0.0.0:$PORT"
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: aleef-menu-db
+          property: connectionString
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: CSRF_TRUSTED_ORIGINS
+        value: "https://*.onrender.com"
+      - key: SECURE_SSL_REDIRECT
+        value: "1"
+      - key: SECURE_HSTS_SECONDS
+        value: "3600"
+      - key: SECURE_HSTS_INCLUDE_SUBDOMAINS
+        value: "1"
+      - key: SECURE_HSTS_PRELOAD
+        value: "1"
+      - key: DEBUG
+        value: "0"
+      - key: ALEEF_SEED_ADMIN_PASSWORD
+        sync: false

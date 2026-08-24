@@ -1,4 +1,50 @@
 (function () {
+  document.body.classList.add("is-loading");
+  const ready = function () {
+    document.body.classList.remove("is-loading");
+    document.body.classList.add("page-ready");
+  };
+  if (document.readyState === "complete") {
+    setTimeout(ready, 120);
+  } else {
+    window.addEventListener("load", function () {
+      setTimeout(ready, 120);
+    });
+  }
+  setTimeout(ready, 1600);
+})();
+
+(function () {
+  const items = document.querySelectorAll(
+    ".aleef-hero .col-lg-8, .hero-qr-panel, section > .container, .menu-entry, .product-card, .contact-panel, .map-box"
+  );
+  if (!items.length) return;
+  items.forEach(function (item) {
+    item.classList.add("reveal-on-scroll");
+  });
+  if (!("IntersectionObserver" in window)) {
+    items.forEach(function (item) {
+      item.classList.add("is-visible");
+    });
+    return;
+  }
+  const observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {threshold: 0.12, rootMargin: "0px 0px -40px 0px"}
+  );
+  items.forEach(function (item) {
+    observer.observe(item);
+  });
+})();
+
+(function () {
   const key = "emfit-theme";
   const root = document.documentElement;
   const apply = (theme) => root.setAttribute("data-bs-theme", theme);

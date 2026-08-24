@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n localize %}
+{% block title %}{% trans "Menu" %} | {{ site_settings.club_name }}{% endblock %}
+{% block content %}
+<section class="page-hero py-5">
+  <div class="container">
+    <h1 class="display-5 fw-bold">{% trans "Menu" %}</h1>
+  </div>
+</section>
+<section class="container py-5">
+  <div class="row g-3">
+    {% for section in sections %}
+      <div class="col-md-4">
+        <a class="menu-entry h-100" href="{% url 'menu_section' section.slug %}">
+          <span>0{{ forloop.counter }}</span>
+          <h2>{{ section|localize_field:"title" }}</h2>
+          <p>{{ section|localize_field:"description" }}</p>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

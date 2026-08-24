@@ -17,7 +17,7 @@ def localize_field(obj, field):
 def language_url(request, language_code):
     path = request.get_full_path()
     parts = path.split("/", 2)
-    if len(parts) > 1 and parts[1] in {"tr", "en"}:
+    if len(parts) > 1 and parts[1] in {"tr", "ar", "en"}:
         suffix = f"/{parts[2]}" if len(parts) > 2 else "/"
         return f"/{language_code}{suffix}"
     return f"/{language_code}{path if path.startswith('/') else '/' + path}"

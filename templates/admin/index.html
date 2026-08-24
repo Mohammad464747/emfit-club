@@ -1,0 +1,34 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block content %}
+<div class="aleef-admin-dashboard">
+  <div class="aleef-admin-hero">
+    <div>
+      <h1>Menu Management</h1>
+      <p>Simple tools for editing sections, groups, products, settings, images and admin users.</p>
+    </div>
+    <a class="button" href="{% url 'home' %}">View Public Site</a>
+  </div>
+
+  <div class="aleef-admin-stats">
+    <div><span>Sections</span><strong>{{ menu_section_count }}</strong></div>
+    <div><span>Groups</span><strong>{{ menu_group_count }}</strong></div>
+    <div><span>Products</span><strong>{{ menu_product_count }}</strong></div>
+    <div><span>Hidden</span><strong>{{ hidden_product_count }}</strong></div>
+    <div><span>Unavailable</span><strong>{{ unavailable_product_count }}</strong></div>
+    <div><span>Images</span><strong>{{ menu_media_count }}</strong></div>
+  </div>
+
+  <div class="aleef-admin-actions">
+    <a href="{% url 'admin:club_product_add' %}">Add Product</a>
+    <a href="{% url 'admin:club_menusection_changelist' %}">Menu Sections</a>
+    <a href="{% url 'admin:club_menugroup_changelist' %}">Menu Groups</a>
+    <a href="{% url 'admin:club_product_changelist' %}">Products</a>
+    <a href="{% url 'admin:club_sitesetting_changelist' %}">Settings</a>
+    <a href="{% url 'admin:club_productimage_changelist' %}">Media</a>
+    <a href="{% url 'admin:accounts_user_changelist' %}">Admin Users</a>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,3 +1,4 @@
+import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -29,7 +30,6 @@ INSTALLED_APPS = [
     "django.contrib.sitemaps",
     "apps.accounts",
     "apps.club",
-    "apps.dashboard",
 ]
 
 MIDDLEWARE = [
@@ -86,7 +86,7 @@ LOGIN_REDIRECT_URL = "my_membership"
 LOGOUT_REDIRECT_URL = "home"
 
 LANGUAGE_CODE = "tr"
-LANGUAGES = [("tr", "Turkish"), ("en", "English")]
+LANGUAGES = [("tr", "Turkish"), ("ar", "Arabic"), ("en", "English")]
 LOCALE_PATHS = [BASE_DIR / "locale"]
 TIME_ZONE = "Europe/Istanbul"
 USE_I18N = True
@@ -105,6 +105,8 @@ STORAGES = {
     },
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
 }
+if "test" in sys.argv:
+    STORAGES["staticfiles"]["BACKEND"] = "django.contrib.staticfiles.storage.StaticFilesStorage"
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
 

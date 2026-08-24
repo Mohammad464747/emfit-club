@@ -1,0 +1,163 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Aleef Menu\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Switch language"
+msgstr "تغيير اللغة"
+
+msgid "Aleef Döner & Aleef Kasap menu in Arabic, Turkish and English."
+msgstr "قائمة أليف دونر وأليف قصّاب بالعربية والتركية والإنجليزية."
+
+msgid "Shawarma, grills and raw meat menu."
+msgstr "قائمة الشاورما والمشاوي واللحوم الطازجة."
+
+msgid "Menu"
+msgstr "القائمة"
+
+msgid "Contact"
+msgstr "اتصل بنا"
+
+msgid "WhatsApp"
+msgstr "واتساب"
+
+msgid "My Account"
+msgstr "حسابي"
+
+msgid "Profile"
+msgstr "الملف الشخصي"
+
+msgid "Membership"
+msgstr "العضوية"
+
+msgid "Bookings"
+msgstr "الحجوزات"
+
+msgid "Payments"
+msgstr "المدفوعات"
+
+msgid "Logout"
+msgstr "تسجيل الخروج"
+
+msgid "Admin login"
+msgstr "دخول الإدارة"
+
+msgid "Toggle theme"
+msgstr "تغيير المظهر"
+
+msgid "Explore"
+msgstr "استكشف"
+
+msgid "Shawarma"
+msgstr "الشاورما"
+
+msgid "Grills"
+msgstr "المشاوي"
+
+msgid "Raw Meat"
+msgstr "اللحوم الطازجة"
+
+msgid "Order"
+msgstr "اطلب"
+
+msgid "Terms"
+msgstr "الشروط"
+
+msgid "Privacy"
+msgstr "الخصوصية"
+
+msgid "Döner • Kasap • Izgara"
+msgstr "دونر • قصّاب • مشاوي"
+
+msgid "View Menu"
+msgstr "عرض القائمة"
+
+msgid "Order on WhatsApp"
+msgstr "اطلب عبر واتساب"
+
+msgid "Three menus, one clear experience"
+msgstr "ثلاث قوائم، تجربة واحدة واضحة"
+
+msgid "Browse shawarma, grills and raw meat with live prices and editable groups."
+msgstr "تصفّح الشاورما والمشاوي واللحوم الطازجة مع الأسعار الحالية."
+
+msgid "Order channels"
+msgstr "قنوات الطلب"
+
+msgid "Online checkout is intentionally outside the site. Use any active external channel."
+msgstr "اختر قناة الطلب الخارجية المناسبة لإتمام طلبك."
+
+msgid "Map"
+msgstr "الخريطة"
+
+msgid "Choose one of the three main Aleef menus."
+msgstr "اختر واحدة من قوائم أليف الرئيسية الثلاث."
+
+msgid "Search menu"
+msgstr "ابحث في القائمة"
+
+msgid "All groups"
+msgstr "كل المجموعات"
+
+msgid "Available"
+msgstr "متوفر"
+
+msgid "Popular"
+msgstr "الأكثر طلبًا"
+
+msgid "Spicy"
+msgstr "حار"
+
+msgid "Unavailable"
+msgstr "غير متوفر"
+
+msgid "Filter"
+msgstr "تصفية"
+
+msgid "No groups are visible yet."
+msgstr "لا توجد مجموعات ظاهرة حاليًا."
+
+msgid "No products match your filters."
+msgstr "لا توجد منتجات مطابقة للتصفية."
+
+msgid "Contact Us"
+msgstr "اتصل بنا"
+
+msgid "Send"
+msgstr "إرسال"
+
+msgid "Full name"
+msgstr "الاسم الكامل"
+
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+msgid "Subject"
+msgstr "الموضوع"
+
+msgid "Message"
+msgstr "الرسالة"
+
+msgid "Your message has been sent."
+msgstr "تم إرسال رسالتك."
+
+msgid "TRY"
+msgstr "ليرة تركية"
+
+msgid "Scan to view the menu"
+msgstr "امسح الرمز لعرض القائمة"
+
+msgid "Scan this QR code with your phone to open the full menu."
+msgstr "امسح رمز QR بهاتفك لفتح القائمة الكاملة."
+
+msgid "Open menu"
+msgstr "فتح القائمة"
+
+msgid "QR code for the menu"
+msgstr "رمز QR لقائمة الطعام"
+
+msgid "Menu groups"
+msgstr "مجموعات القائمة"

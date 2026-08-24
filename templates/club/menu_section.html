@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load i18n localize %}
+{% block title %}{{ section|localize_field:"title" }} | {{ site_settings.club_name }}{% endblock %}
+{% block content %}
+<section class="page-hero py-5">
+  <div class="container">
+    <a class="text-white-50" href="{% url 'menu_landing' %}">{% trans "Menu" %}</a>
+    <h1 class="display-5 fw-bold mt-2">{{ section|localize_field:"title" }}</h1>
+    <p class="lead">{{ section|localize_field:"description" }}</p>
+  </div>
+</section>
+
+<section class="container py-5">
+  {% for group in groups %}
+    {% with group_products=products|dictsort:"sort_order" %}
+      {% if not selected_group or selected_group == group.slug %}
+        <div class="menu-group-block" id="{{ group.slug }}">
+          <div class="section-head">
+            <h2>{{ group|localize_field:"title" }}</h2>
+            {% with group_description=group|localize_field:"description" %}{% if group_description %}<p>{{ group_description }}</p>{% endif %}{% endwith %}
+          </div>
+          <div class="product-grid">
+            {% for product in products %}
+              {% if product.group_id == group.id %}
+                {% include "club/partials/product_card.html" with product=product %}
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    {% endwith %}
+  {% empty %}
+    <div class="empty-state">{% trans "No groups are visible yet." %}</div>
+  {% endfor %}
+  {% if not products %}
+    <div class="empty-state">{% trans "No products match your filters." %}</div>
+  {% endif %}
+
+  {% for extra_section in additional_sections %}
+    <div class="menu-group-block">
+      <div class="section-head">
+        <h2>{{ extra_section|localize_field:"title" }}</h2>
+        {% with description=extra_section|localize_field:"description" %}{% if description %}<p>{{ description }}</p>{% endif %}{% endwith %}
+      </div>
+      {% for extra_group in extra_section.visible_groups %}
+        <div class="menu-group-block" id="{{ extra_section.slug }}-{{ extra_group.slug }}">
+          <div class="section-head">
+            <h3 class="h4">{{ extra_group|localize_field:"title" }}</h3>
+          </div>
+          <div class="product-grid">
+            {% for product in extra_group.visible_products %}
+              {% include "club/partials/product_card.html" with product=product %}
+            {% empty %}
+              <div class="empty-state">{% trans "No visible products yet." %}</div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+</section>
+{% endblock %}
